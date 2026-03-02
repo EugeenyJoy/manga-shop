@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Танкобон — Магазин манги</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Шапка -->
+  <header class="header">
+    <div class="header__inner">
+      <a href="#" class="logo">
+        <span class="logo__icon">本</span>
+        Танкобон
+      </a>
+
+      <div class="search">
+        <svg class="search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <input type="text" class="search__input" id="searchInput" placeholder="Найти мангу...">
+      </div>
+
+      <button class="cart-toggle" id="cartToggle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <path d="M16 10a4 4 0 0 1-8 0"/>
+        </svg>
+        <span class="cart-toggle__count" id="cartCount">0</span>
+      </button>
+
+      <button class="burger" id="burger" aria-label="Меню">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Основной контент -->
+  <main class="main">
+
+    <!-- Сайдбар -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar__section">
+        <h3>Жанры</h3>
+        <label class="checkbox">
+          <input type="checkbox" value="сёнэн" checked>
+          <span class="checkbox__mark"></span>
+          Сёнэн
+        </label>
+        <label class="checkbox">
+          <input type="checkbox" value="сёдзё" checked>
+          <span class="checkbox__mark"></span>
+          Сёдзё
+        </label>
+        <label class="checkbox">
+          <input type="checkbox" value="сэйнэн" checked>
+          <span class="checkbox__mark"></span>
+          Сэйнэн
+        </label>
+        <label class="checkbox">
+          <input type="checkbox" value="исэкай" checked>
+          <span class="checkbox__mark"></span>
+          Исэкай
+        </label>
+      </div>
+
+      <div class="sidebar__section">
+        <h3>Цена</h3>
+        <div class="price-range">
+          <input type="number" id="priceMin" placeholder="От" min="0" value="0">
+          <span>—</span>
+          <input type="number" id="priceMax" placeholder="До" min="0" value="1000">
+        </div>
+      </div>
+
+      <div class="sidebar__section">
+        <h3>Сортировка</h3>
+        <select id="sortSelect" class="sort-select">
+          <option value="default">По умолчанию</option>
+          <option value="price-asc">Сначала дешёвые</option>
+          <option value="price-desc">Сначала дорогие</option>
+          <option value="name">По названию</option>
+        </select>
+      </div>
+
+      <button class="btn btn--primary sidebar__apply" id="applyFilters">
+        Применить
+      </button>
+    </aside>
+
+    <!-- Каталог -->
+    <section class="catalog" id="catalog">
+      <div class="catalog__header">
+        <h1>Каталог</h1>
+        <span class="catalog__count" id="catalogCount">9 товаров</span>
+      </div>
+      <div class="catalog__grid" id="catalogGrid">
+        <!-- Карточки генерируются через JS -->
+      </div>
+      <div class="catalog__empty" id="catalogEmpty" style="display:none;">
+        <p>Ничего не найдено</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Корзина (drawer) -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <aside class="cart" id="cart">
+    <div class="cart__header">
+      <h2>Корзина</h2>
+      <button class="cart__close" id="cartClose">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="cart__items" id="cartItems">
+      <!-- Товары корзины через JS -->
+    </div>
+
+    <div class="cart__empty" id="cartEmpty">
+      <p>Корзина пуста</p>
+    </div>
+
+    <div class="cart__footer" id="cartFooter" style="display:none;">
+      <div class="cart__total">
+        <span>Итого:</span>
+        <span id="cartTotal">0 ₽</span>
+      </div>
+      <button class="btn btn--primary cart__checkout" id="cartCheckout">
+        Оформить заказ
+      </button>
+      <button class="btn btn--outline cart__clear" id="cartClear">
+        Очистить корзину
+      </button>
+    </div>
+  </aside>
+
+  <!-- Модалка заказа -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal" id="modal">
+      <button class="modal__close" id="modalClose">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+      <h2>Оформление заказа</h2>
+      <form class="modal__form" id="orderForm">
+        <input type="text" placeholder="Ваше имя" required>
+        <input type="tel" placeholder="Телефон" required>
+        <input type="email" placeholder="Электронная почта" required>
+        <input type="text" placeholder="Город" required>
+        <textarea placeholder="Комментарий к заказу" rows="3"></textarea>
+        <div class="modal__total">
+          Сумма заказа: <span id="modalTotal">0 ₽</span>
+        </div>
+        <button type="submit" class="btn btn--primary">Подтвердить заказ</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Футер -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__brand">
+        <span class="logo__icon">本</span> Танкобон
+      </div>
+      <p class="footer__copy">© 2025 Танкобон. Все права защищены. Все тайтлы вымышлены.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
